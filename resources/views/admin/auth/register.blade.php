@@ -107,7 +107,7 @@
                                 <div class="text-center mt-3">
                                     <p class="text-muted small">
                                         Already have account?
-                                        <a href="{{ route('admin.index') }}">Sign In</a>
+                                        <a href="{{ route('admin.admin.index') }}">Sign In</a> 
                                     </p>
                                 </div>
 

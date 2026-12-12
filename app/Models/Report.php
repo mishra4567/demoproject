@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Report extends Model
 {
     protected $connection = 'pgsql';
-
+ 
     protected $table = 'reports';
 
     protected $fillable = [

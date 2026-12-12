@@ -44,7 +44,7 @@
                 <div class="container-fluid">
                     <div class="header-mobile-inner">
                         <a class="logo" href="index.html">
-                            {{-- <img src="images/icon/logo.png" alt="CoolAdmin" /> --}}
+                            {{-- <img src="images/icon/logo.png" alt="Demoproject" /> --}}
                             {{ Config::get('constans.site_name') }}
                         </a>
                         <button class="hamburger hamburger--slider" type="button">
@@ -64,7 +64,7 @@
                         </li>
                         <li class="has-sub @yield('calender_select')">
                             <a href="{{ route('calendar') }}">
-                                <i class="fas fa-tachometer-alt"></i>Calendar</a>
+                                <i class="fas fa-calendar-days"></i>Calendar</a>
                         </li>
                         <li class="has-sub @yield('category_select')">
                             <a href="{{ route('category') }}">

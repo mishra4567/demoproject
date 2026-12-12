@@ -24,7 +24,10 @@ class CalendarEventController extends Controller
                     'id'              => $event->id,
                     'title'           => $event->title,
                     'start'           => $event->start_time,   // ← start_time
-                    'end'             => $event->end_time,     // ← end_time
+                    'end'             => $event->all_day
+                                            ? \Carbon\Carbon::parse($event->end_time)->addDay()->toDateString()
+                                            : $event->end_time,  // ← end_time
+                    'allDay' => (bool) $event->all_day,
                     'backgroundColor' => $event->backgroundcolor, // ← from DB
                     'borderColor'     => $event->bordercolor,     // ← from DB
                     'textColor'       => $event->textcolor,       // ← from DB

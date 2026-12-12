@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
-
 class ClearCache extends Command
 {
     protected $signature = 'clear:cache';

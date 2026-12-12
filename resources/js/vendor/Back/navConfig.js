@@ -72,6 +72,12 @@ export const sidebarLinks = [
     },
     {
         order: 6,
+        href: "/vendor/calendar",
+        label: "Calendar",
+        icon: "calendar",
+    },
+    {
+        order: 7,
         label: "Report",
         icon: "report",
         children: [

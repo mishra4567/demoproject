@@ -1,8 +1,9 @@
+{{-- ./admin/partials/media_preview.blade --}}
 @php
     $videoTypes = ['mp4', 'mov', 'avi', 'webm'];
     $isVideo = in_array(strtolower($media->media_type ?? ''), $videoTypes);
-    $streamUrl = route('media.stream', $media->file_name);
-    $serveUrl = route('media.serve', $media->file_name);
+   $streamUrl = $hasFile ? route('media.stream', ['filename' => $media->file_name]) : null;
+    $serveUrl = $hasFile ? route('media.serve', ['filename' => $media->file_name]) : null;
     $size = $size ?? 'sm';
     $autoplay = $autoplay ?? false;
 

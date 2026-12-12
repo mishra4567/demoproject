@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
-
+ 
 class VendorCategoryController extends BaseVendorController
 {
     private function authorise(Category $category): void

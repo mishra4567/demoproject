@@ -20,4 +20,4 @@ class MakeVendorCrud extends Command
 
         $this->info("Vendor CRUD created for {$name}");
     }
-}
+} 

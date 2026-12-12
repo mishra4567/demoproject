@@ -1,3 +1,4 @@
+{{-- ./views/admin/component/upevent.blade.php --}}
 <!-- UPCOMING EVENTS -->
 <div class="au-card m-b-30">
     <div class="au-card-inner">
@@ -21,6 +22,7 @@
                     data-end="{{ \Carbon\Carbon::parse($event->end_time)->format('Y-m-d\TH:i') }}"
                     data-status="{{ $event->status }}" data-bg="{{ $event->backgroundcolor }}"
                     data-border="{{ $event->bordercolor }}" data-text="{{ $event->textcolor }}"
+                    data-all-day="{{ $event->all_day }}"
                     style="cursor: pointer;">
                     <div class="event-date text-center me-3">
                         <div class="fs-6 fw-bold" style="color: {{ $event->backgroundcolor }}">

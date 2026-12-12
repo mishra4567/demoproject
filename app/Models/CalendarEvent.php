@@ -13,6 +13,7 @@ class CalendarEvent extends Model
         'type',
         'start_time',
         'end_time',
+        'all_day',
         'backgroundcolor',
         'bordercolor',
         'textcolor',
@@ -21,6 +22,7 @@ class CalendarEvent extends Model
 
     protected $casts = [
         'start_time' => 'datetime',
-        'end_time'   => 'datetime',
+        'end_time' => 'datetime',
+        'all_day' => 'boolean'
     ];
 }

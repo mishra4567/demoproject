@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\Vendor\AuthController;
 use App\Http\Controllers\Vendor\VendorBrandController;
+use App\Http\Controllers\Vendor\VendorCalendarController;
 use App\Http\Controllers\Vendor\VendorCategoryController;
 use App\Http\Controllers\Vendor\VendorColorController;
 use App\Http\Controllers\Vendor\VendorCouponController;
@@ -100,5 +101,13 @@ Route::prefix('vendor')->name('vendor.')
             Route::patch('sizes/{size}/restore',    [VendorSizeController::class, 'restore'])->name('sizes.restore');
             Route::delete('sizes/{size}',           [VendorSizeController::class, 'destroy'])->name('sizes.destroy');
             Route::delete('sizes/{size}/force',     [VendorSizeController::class, 'permanentDelete'])->name('sizes.force');
+            // Calendar routes
+            Route::get('calendar',                     [VendorCalendarController::class, 'index'])->name('calendar.index');
+            Route::post('calendar/save',               [VendorCalendarController::class, 'save'])->name('calendar.save');
+            Route::post('calendar/bulk',               [VendorCalendarController::class, 'bulk'])->name('calendar.bulk');
+            Route::patch('calendar/{event}/status',     [VendorCalendarController::class, 'status'])->name('calendar.status');
+            Route::patch('calendar/{event}/restore',    [VendorCalendarController::class, 'restore'])->name('calendar.restore');
+            Route::delete('calendar/{event}',           [VendorCalendarController::class, 'destroy'])->name('calendar.destroy');
+            Route::delete('calendar/{event}/force',     [VendorCalendarController::class, 'permanentDelete'])->name('calendar.force');
         });
     });

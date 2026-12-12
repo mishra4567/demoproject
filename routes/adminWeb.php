@@ -18,7 +18,7 @@ use App\Http\Controllers\Admin\ViewProductController;
 // use App\Http\Controllers\Admin\BarcodeController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\ReportdController;
-use App\Http\Controllers\Admin\TechnicalSpecsController;
+use App\Http\Controllers\Admin\TechnicalSpecsController; 
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/',                          [AdminController::class, 'index'])

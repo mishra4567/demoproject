@@ -16,7 +16,7 @@ class AdminSeeder extends Seeder
         /**
          * Run the database seeds.
          */
-        DB::table('admins')->insert([
+        DB::table('admins')->insert([ 
             ['name'=>'Root','email'=> 'gyhfvghfcvyttfyghfvgh@gmail.com','password'=> '$2y$12$Kbwqnve4EbG6Q6gilnmWYeg0wY25ojubU5xCW4jsyC8MtbNXWeS4m'],
         ]);
     }

@@ -11,7 +11,7 @@
                 </button>
                 <button class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            @include('admin.partials.media_modal_upload_section') 
+            @include('admin.partials.media_modal_upload_section')
             <div class="modal-body">
 
                 {{-- Search Bar --}}
@@ -39,7 +39,7 @@
                     @forelse ($media as $item)
                         @php
                             $isVideo = in_array(strtolower($item->media_type), ['mp4', 'mov', 'avi', 'webm']);
-                            $streamUrl = route('media.stream', $item->file_name);
+                            $streamUrl = route('media.stream', ['filename' => $item->file_name]) // works
                         @endphp
 
                         <div class="col-6 col-md-3 media-grid-item" data-kind="{{ $isVideo ? 'video' : 'image' }}">

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('title');
             $table->text('description')->nullable();
             $table->enum('type', ['meeting', 'task', 'appointment', 'deadline', 'presentation'])
-                ->default('task');
+                ->default('task'); 
             $table->date('event_date');
             $table->time('start_time')->nullable();
             $table->time('end_time')->nullable();

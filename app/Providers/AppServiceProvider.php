@@ -35,12 +35,11 @@ class AppServiceProvider extends ServiceProvider
         });
         View::composer('admin.component.upevent', function ($view) {
             $adminId = session('ADMIN_ID');
-            // $limit = $view->getData()['limit'] ?? 9;
 
             $upcomingEvents = \App\Models\CalendarEvent::where('user_id', $adminId)
                 ->where('start_time', '>=', now())
                 ->orderBy('start_time', 'asc')
-                // ->limit($limit)
+                ->limit(20) 
                 ->get();
 
             $view->with('upcomingEvents', $upcomingEvents);

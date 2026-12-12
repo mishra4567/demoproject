@@ -163,18 +163,18 @@ class AdminController extends Controller
     {
         $admin = Admin::where('email_verification_token', $token)->first();
         if (!$admin) {
-            return redirect()->route('admin.index')
+            return redirect()->route('admin.admin.index')
                 ->with('error', 'Invalid verification token');
         }
         if (!is_null($admin->email_verified_at)) {
-            return redirect()->route('admin.index')
+            return redirect()->route('admin.admin.index')
                 ->with('info', 'Your email is already verified. Please wait for super admin approval.');
         }
         $admin->update([
             'email_verified_at' => now(),
             'email_verification_token' => null,
         ]);
-        return redirect()->route('admin.index')
+        return redirect()->route('admin.admin.index')
             ->with('success', 'Email verified successfully! Please wait for super admin approval before logging in.');
     }
 
@@ -279,7 +279,7 @@ class AdminController extends Controller
                     'role'      => $admin->admin_role,
                     'username' => $admin->name,
                     'password' => $newPassword,
-                    'login_url' => route('admin.index'),
+                    'login_url' => route('admin.admin.index'),
                 ]);
                 $message = $admin->name . ' has been approved.';
                 break;
@@ -314,7 +314,7 @@ class AdminController extends Controller
                     'role'      => $admin->admin_role,
                     'username' => $admin->name,
                     'password' => $newPassword,
-                    'login_url' => route('admin.index'),
+                    'login_url' => route('admin.admin.index'),
                 ]);
                 $message = $admin->name . ' has been reactivated.';
                 break;
@@ -472,7 +472,7 @@ class AdminController extends Controller
             'password_reset_token'      => null,
             'password_reset_expires_at' => null,
         ]);
-        return redirect()->route('admin.index')
+        return redirect()->route('admin.admin.index')
             ->with('success', 'Password reset successfully! You can now login with your new password.');
     }
     /**
